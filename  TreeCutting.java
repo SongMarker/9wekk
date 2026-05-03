@@ -5,7 +5,7 @@ public class TreeCutting {
         Scanner sc = new Scanner(System.in);
 
         int N = sc.nextInt();
-        long M = sc.nextLong(); 
+        long M = sc.nextLong();
 
         int[] trees = new int[N];
         long maxHeight = 0;
@@ -13,25 +13,36 @@ public class TreeCutting {
         for (int i = 0; i < N; i++) {
             trees[i] = sc.nextInt();
             if (trees[i] > maxHeight) {
-                maxHeight = trees[i]; 
+                maxHeight = trees[i];
             }
         }
 
         long low = 0;
-        long high = maxHeight;  
+        long high = maxHeight;
         long answer = 0;
 
         while (low <= high) {
-        long mid = (low + high) / 2;
-        long sum = getWoodAmount(trees, mid);
+            long mid = (low + high) / 2;
+            long sum = getWoodAmount(trees, mid);
 
-        if (sum >= M) {
-        answer = mid;      // 조건 만족 → 정답 후보 저장
-        low = mid + 1;     // 더 높은 H도 시도
-        } else {
-        high = mid - 1;    // H 낮춰야 함
+            if (sum >= M) {
+                answer = mid;
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
         }
-}
-  
+
+        System.out.println(answer);
+    }
+
+    static long getWoodAmount(int[] trees, long height) {
+        long sum = 0;
+        for (int tree : trees) {
+            if (tree > height) {
+                sum += (tree - height);
+            }
+        }
+        return sum;
     }
 }
