@@ -6,3 +6,6 @@ https://www.acmicpc.net/problem/2805
 ## 분류
 이진 탐색 (Binary Search)
 
+## 설명
+
+# 시행착오 / 어려운 점
